@@ -1,0 +1,26 @@
+services:
+  node-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_DOCKER_PORT: ${API_PORT}
+    image: api-gateway-nodejs
+    container_name: api-gateway-nodejs
+    restart: on-failure
+    env_file: ./.env
+    ports:
+      - "${NODE_LOCAL_PORT}:${API_PORT}"
+    environment:
+      - APPLICATION_URL=${APPLICATION_URL}
+      - API_PORT=${API_PORT}
+      - NODE_LOCAL_PORT=${NODE_LOCAL_PORT}
+      - USER_SERVICE_API_URL=${USER_SERVICE_API_URL}
+      - BUSINESS_SERVICE_API_URL=${BUSINESS_SERVICE_API_URL}
+      - PRODUCTION=${PRODUCTION}
+    volumes:
+      - .:/home/node/app
+      - node_modules:/home/node/app/node_modules
+
+volumes:
+  node_modules:
