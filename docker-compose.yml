@@ -1,26 +1,30 @@
 services:
-  node-app:
+  api-gateway:
     build:
       context: .
       dockerfile: Dockerfile
       args:
         NODE_DOCKER_PORT: ${API_PORT}
-    image: api-gateway-nodejs
-    container_name: api-gateway-nodejs
+    image: mwt-api-gateway
+    container_name: api-gateway
     restart: on-failure
     env_file: ./.env
     ports:
       - "${NODE_LOCAL_PORT}:${API_PORT}"
     environment:
-      - APPLICATION_URL=${APPLICATION_URL}
       - API_PORT=${API_PORT}
-      - NODE_LOCAL_PORT=${NODE_LOCAL_PORT}
       - USER_SERVICE_API_URL=${USER_SERVICE_API_URL}
       - BUSINESS_SERVICE_API_URL=${BUSINESS_SERVICE_API_URL}
-      - PRODUCTION=${PRODUCTION}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+    networks:
+      - mwt-network
     volumes:
       - .:/home/node/app
       - node_modules:/home/node/app/node_modules
+
+networks:
+  mwt-network:
+    external: true
 
 volumes:
   node_modules:
